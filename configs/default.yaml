@@ -1,0 +1,43 @@
+seed: 42
+task: segmentation
+
+classes:
+  names: [ice_snow, water, bare_land, transition]
+  ignore_index: 255
+
+data:
+  root: data
+  channel_names: [B02, B03, B04, B08, B11, B12, VV, VH, DEM]
+  add_indices: true
+  patch_size: 256
+  normalize: true
+  channel_mean: null
+  channel_std: null
+  num_workers: 2
+
+model:
+  name: unet
+  in_channels: 14
+  num_classes: 4
+  base_channels: 32
+  depth: 4
+  dropout: 0.15
+
+loss:
+  class_weights: [1.0, 1.2, 1.4, 1.8]
+  ce_weight: 0.5
+  dice_weight: 0.5
+
+train:
+  epochs: 100
+  batch_size: 8
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  amp: true
+  early_stopping_patience: 18
+  save_every: 10
+
+predict:
+  tile_size: 512
+  overlap: 64
+
